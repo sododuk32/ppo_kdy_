@@ -107,11 +107,14 @@
   // ---------- render: skills ----------
   function renderSkills(){
     const host = $('#skillsGrid'); if(!host) return;
-    host.innerHTML = window.SKILLS.map(s=>
-      `<div class="skill-card glass-sm reveal${s.sub!=='frontend'?' sk-secondary':''}">
+    host.innerHTML = window.SKILLS.map(s=>{
+      // primary 카드 = 강조(큰 글씨). 명시 s.primary 우선, 없으면 기존 규칙(frontend=primary)
+      const isPrimary = (s.primary===undefined) ? (s.sub==='frontend') : !!s.primary;
+      return `<div class="skill-card glass-sm reveal${isPrimary?'':' sk-secondary'}">
         <div class="sc-h"><div class="sc-ic">${ICONS[s.icon]||''}</div><div><h3>${tr(s.title)}</h3></div></div>
         <ul class="skill-list">${s.rows.map(r=>`<li><span class="sk-body"><span class="sk-nm">${tr(r.nm)}</span>${r.note?`<span class="sk-note2">${tr(r.note)}</span>`:''}</span></li>`).join('')}</ul>
-      </div>`).join('');
+      </div>`;
+    }).join('');
   }
 
   // ---------- 프로젝트 소개 (about: 비기술 · 전체 설명) ----------
