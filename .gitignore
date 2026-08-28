@@ -8,6 +8,7 @@ _site/
 #  · shots/po.png  : 증명사진
 # ※ print.html(포폴 인쇄본)은 연락처만 있고 공개 가능 → 추적·배포함(웹 PDF 버튼 대상).
 resume.html
+resume-fe.html
 print-skeleton.html
 shots/po.png
 포폴-개선점.md
