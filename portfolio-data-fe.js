@@ -25,8 +25,9 @@ window.FE_COMPANY = 'gne';
 
 window.FE_PROFILES = {
   gne: {
-    company: '개념원리',
-    position: 'Front-End 개발자 (3년 이상)',
+    // 지원 회사명·포지션명은 여기에 두지 않는다. 이 파일은 index-fe.html 이 읽어가므로
+    // GitHub Pages 에 그대로 공개되고, 소스를 열면 어느 회사에 냈는지가 드러난다.
+    // 이력서에만 필요한 값이므로 resume-fe.html(gitignore) 안에 둔다.
     role: '프론트엔드 소프트웨어 엔지니어',
     // 공고가 세 번 반복한 축("만들고 끝이 아니라 운영까지")을 첫 문장에 둔다.
     headline:
