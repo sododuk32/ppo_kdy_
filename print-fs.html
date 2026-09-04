@@ -305,11 +305,12 @@ b,strong{font-weight:400;}
       works.forEach(function(w){
         main += '<div class="witem"><div class="wt">'+esc(tr(w.title))+'</div>';
         if(w.brief) main += '<div class="wb">'+esc(tr(w.brief))+'</div>';
-        var hasNew = w.background || w.solution || w.result || w.retro;
+        var hasNew = w.background || w.solution || w.analysis || w.result || w.retro;
         if(hasNew){
           main += pfield(t('f_bg'), w.background);
           main += pfield(t('f_sol'), w.solution);
           (w.figures||[]).forEach(function(f){ if(f&&f.print) main += diagPrintHTML(f); });
+          main += pfield(t('f_ana'), w.analysis);
           main += pfield(t('f_res'), w.result);
           main += pfield(t('f_retro'), w.retro);
         } else {
@@ -345,6 +346,7 @@ b,strong{font-weight:400;}
         (p.tagline?'<p class="c-desc">'+esc(tr(p.tagline))+'</p>':'')+
         pf(t('f_bg'), p.background)+
         pf(t('f_sol'), p.solution)+
+        pf(t('f_ana'), p.analysis)+
         pf(t('f_res'), p.result)+
         (p.img?'<figure class="side-pfig"><img src="'+esc(p.img)+'" alt="'+esc(t('side_arch_default'))+'">'+(p.imgCap?'<figcaption>'+esc(tr(p.imgCap))+'</figcaption>':'')+'</figure>':'')+
         (stack?'<div class="c-duties">'+esc(stack)+'</div>':'')+

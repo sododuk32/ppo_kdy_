@@ -28,6 +28,8 @@
     p_summary:(P.headline || '') + ' ' +
       '데이터가 어디서 와서 어떤 계층을 거쳐 화면에 닿는지를 먼저 그리고, 실패했을 때 무엇이 남는지까지 설계합니다.',
     p_cover_eyebrow:'FULLSTACK PORTFOLIO',
+    /* PAAR — 배경(P) · 해결(A) · 분석(A) · 결과(R). 공용 i18n.js 사전에 없는 키라 여기서 준다. */
+    f_ana:'분석',
   };
 
   function apply(root){
