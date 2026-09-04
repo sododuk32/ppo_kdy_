@@ -350,8 +350,13 @@
       const shots = (isObj && w.shots) ? w.shots : [];
       const shotHtml = shots.length ? `<div class="shotrow">${shots.map(s=>{const cap=tr(s.cap)||'';return `<figure class="shot"><img src="${s.src}" alt="${cap.replace(/"/g,'&quot;')}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;}).join('')}</div>` : '';
       let expand = '';
+      /* PAAR 순서 — anaFirst:true 면 분석을 해결 앞으로 둠(문제→분석→조치→결과).
+         플래그가 없으면 기존 순서(해결→분석) 그대로라 다른 편성은 무영향이다. */
+      const flowHtml = (isObj && w.anaFirst)
+        ? `${anaHtml}${solHtml}${figWrap}`
+        : `${solHtml}${figWrap}${anaHtml}`;
       if(bgHtml||solHtml||anaHtml||resHtml||retroHtml||doHtml||secHtml||figWrap||shotHtml){
-        expand = `<div class="d4toggle"><span class="car">▸</span> ${t('detail_more')}</div><div class="d4">${bgHtml}${solHtml}${figWrap}${anaHtml}${resHtml}${retroHtml}${doHtml}${secHtml}${shotHtml}</div>`;
+        expand = `<div class="d4toggle"><span class="car">▸</span> ${t('detail_more')}</div><div class="d4">${bgHtml}${flowHtml}${resHtml}${retroHtml}${doHtml}${secHtml}${shotHtml}</div>`;
       }
       return `<div class="witem"><div class="wi-h"><span class="wn">${i+1}</span><span class="wt">${tr(title)}</span>${tagHtml}</div>${briefHtml}${expand}</div>`;
     }).join('')}</div>`;
