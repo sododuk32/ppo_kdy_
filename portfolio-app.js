@@ -183,7 +183,7 @@
     };
     col.innerHTML = (window.SIDE_PROJECTS||[]).map(p=>{
       const stk = (p.stack||[]).map(s=>`<span class="stk">${tr(s)}</span>`).join('');
-      const flow = sfield(t('f_bg'),'bg',p.background)+sfield(t('f_sol'),'sol',p.solution)+sfield(t('f_res'),'res',p.result)+sfield(t('f_retro'),'retro',p.retro);
+      const flow = sfield(t('f_bg'),'bg',p.background)+sfield(t('f_sol'),'sol',p.solution)+sfield((window.I18N_FE&&window.I18N_FE.dict&&window.I18N_FE.dict.f_ana)||'분석','ana',p.analysis)+sfield(t('f_res'),'res',p.result)+sfield(t('f_retro'),'retro',p.retro);
       const repos = p.repos || (p.repo?[{l:{ko:'저장소',ja:'リポジトリ'}, u:p.repo}]:[]);
       const repo = repos.length ? `<div class="repo-row">${repos.map(r=>`<a class="repo-link" href="${r.u}" target="_blank" rel="noopener">${tr(r.l)} ${t('repo_suffix')}</a>`).join('')}</div>` : '';
       const imgCap = p.imgCap ? tr(p.imgCap) : t('side_arch_default');
@@ -330,6 +330,8 @@
       const briefHtml = brief ? `<p class="wi-brief">${tr(brief)}</p>` : '';
       const bgHtml = field(t('f_bg'),'bg',bg);
       const solHtml = field(t('f_sol'),'sol',isObj?w.solution:'');
+      /* PAAR 의 Analysis. 공용 i18n.js 사전엔 없는 키라 편성 오버레이(I18N_FE)에서 찾고, 없으면 기본값. */
+      const anaHtml = field((window.I18N_FE&&window.I18N_FE.dict&&window.I18N_FE.dict.f_ana)||'분석','ana',isObj?w.analysis:'');
       const resHtml = field(t('f_res'),'res',isObj?w.result:'');
       const retroHtml = field(t('f_retro'),'retro',isObj?w.retro:'');
       const doHtml = field(t('f_do'),'do',dos);
@@ -348,8 +350,13 @@
       const shots = (isObj && w.shots) ? w.shots : [];
       const shotHtml = shots.length ? `<div class="shotrow">${shots.map(s=>{const cap=tr(s.cap)||'';return `<figure class="shot"><img src="${s.src}" alt="${cap.replace(/"/g,'&quot;')}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;}).join('')}</div>` : '';
       let expand = '';
-      if(bgHtml||solHtml||resHtml||retroHtml||doHtml||secHtml||figWrap||shotHtml){
-        expand = `<div class="d4toggle"><span class="car">▸</span> ${t('detail_more')}</div><div class="d4">${bgHtml}${solHtml}${figWrap}${resHtml}${retroHtml}${doHtml}${secHtml}${shotHtml}</div>`;
+      /* PAAR 순서 — anaFirst:true 면 분석을 해결 앞으로 둠(문제→분석→조치→결과).
+         플래그가 없으면 기존 순서(해결→분석) 그대로라 다른 편성은 무영향이다. */
+      const flowHtml = (isObj && w.anaFirst)
+        ? `${anaHtml}${solHtml}${figWrap}`
+        : `${solHtml}${figWrap}${anaHtml}`;
+      if(bgHtml||solHtml||anaHtml||resHtml||retroHtml||doHtml||secHtml||figWrap||shotHtml){
+        expand = `<div class="d4toggle"><span class="car">▸</span> ${t('detail_more')}</div><div class="d4">${bgHtml}${flowHtml}${resHtml}${retroHtml}${doHtml}${secHtml}${shotHtml}</div>`;
       }
       return `<div class="witem"><div class="wi-h"><span class="wn">${i+1}</span><span class="wt">${tr(title)}</span>${tagHtml}</div>${briefHtml}${expand}</div>`;
     }).join('')}</div>`;
