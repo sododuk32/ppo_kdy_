@@ -78,7 +78,7 @@ window.SKILLS = [
     {nm:'데이터 수집', note:'크롤링 — 차단·레이트 리밋 대응 · 구조 변경 감지 · 결과 검증'},
     {nm:'LLM API 연동', note:'JSON 출력 강제 · temperature 0 · 양식 위반 시 실패 처리 · 토큰 비용 실측'},
     {nm:'미디어 파이프라인', note:'FFmpeg·FFprobe 포맷 검사·변환 → S3 → CloudFront'} ] },
-  { icon:'mono', title:'프론트엔드', sub:'frontend', rows:[
+  { icon:'mono', title:'SW 엔지니어', sub:'frontend', rows:[
     {nm:'Next.js (App Router) · React · TypeScript'},
     {nm:'렌더링 경계 설계', note:'서버 컴포넌트 · 클라이언트 컴포넌트 분리'},
     {nm:'TanStack Query · Zustand', note:'서버 상태 · 클라이언트 상태 경계'},
@@ -804,7 +804,7 @@ window.CAREER = [
     stack:['Next.js (App Router)','Node.js','React','TypeScript','Python','FastAPI','TanStack Query','Zustand','Tailwind','Radix','Recharts','Playwright','Jest','MySQL','PostgreSQL','Redis','AWS EventBridge','AWS Lambda','AWS App Runner','Docker','GA4'],
   },
   {
-    co:'금성 인터내셔널', role:'SW 엔지니어', yr:'2023.03 – 2025.03',
+    co:'금성 인터내셔널', role:'프론트엔드 개발자', yr:'2023.03 – 2025.03',
     desc:'제품을 0부터 1까지 만드는 전 과정을 경험했습니다. 사수는 없고 시간은 넉넉지 않았지만, 도메인 전문가와 계속 소통하며 제품을 끝까지 만들었습니다. 담당 제품과 스택이 계속 바뀌는 환경이었습니다 — 실시간 커머스, Angular 랜딩, 안드로이드 앱.',
     duties:[
       '실시간 가격변동 커머스 — 실시간 목록 성능 최적화, Rule Engine, B2B 백오피스, FSD 전환',
