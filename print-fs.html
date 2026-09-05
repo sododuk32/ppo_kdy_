@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   웹 풀스택 편성 인쇄용 포트폴리오 — print.html(원본)·print-fe.html(프론트 편성)은 건드리지 않는다.
-  데이터는 portfolio-data-fs.js, 문구는 i18n-fs.js가 덮고, 레이아웃·렌더 로직은 print.html 과 동일.
+  데이터는 portfolio-data-fs.js, 문구는 i18n-fs.js가 덮고, 레이아웃·렌더 로직은 print.html과 동일.
 -->
 <html lang="ko"><head>
 <meta charset="utf-8">
@@ -13,7 +13,7 @@
 <style>
 /* ===== 인쇄용 포트폴리오 — 담담한 흑백 편집 스타일.
         bold 없음 · 강조색 없음 · 이탤릭 없음 · 큰 글씨 · 목차 히어로 · 숫자 카드 없음.
-        내용은 portfolio-data.js 에서 읽어 요약형(프로젝트당 1P)으로 렌더. ===== */
+        내용은 portfolio-data.js에서 읽어 요약형(프로젝트당 1P)으로 렌더. ===== */
 :root{
   --ink:#1a1a1a; --gray:#6b7280; --line:#d4d9e0; --line-2:#e7eaef;
   --mono:'JetBrains Mono',ui-monospace,monospace;
@@ -23,13 +23,13 @@ html,body{margin:0; padding:0;}
 body{font-family:Pretendard,-apple-system,system-ui,sans-serif; color:var(--ink);
   font-size:12pt; line-height:1.7; font-weight:400; background:#eef1f5;
   -webkit-print-color-adjust:exact; print-color-adjust:exact;}
-/* 담담하게 — 콘텐츠에 섞인 bold 도 정자 무게로 눌러 통일 */
+/* 담담하게 — 콘텐츠에 섞인 bold도 정자 무게로 눌러 통일 */
 b,strong{font-weight:400;}
 
 .page{width:210mm; min-height:297mm; padding:20mm 17mm; margin:0 auto 10mm; background:#fff;
   box-shadow:0 2px 14px rgba(20,30,50,.12); position:relative;}
 .page + .page{page-break-before:always;}
-/* 인쇄 시 상하 여백을 담당하는 표. thead/tfoot 는 모든 인쇄 페이지에 반복된다. */
+/* 인쇄 시 상하 여백을 담당하는 표. thead/tfoot는 모든 인쇄 페이지에 반복된다. */
 .sheet{width:100%; border-collapse:collapse;}
 .sheet > thead > tr > td,
 .sheet > tfoot > tr > td,
@@ -138,7 +138,7 @@ b,strong{font-weight:400;}
 @media print{
   body{background:#fff;}
   /* @page 여백을 0으로 두면 브라우저가 머리글·바닥글(날짜·파일 경로·쪽번호)을 그릴
-     자리가 없어 자동으로 빠진다. 상하 여백은 표의 thead/tfoot 로 준다 —
+     자리가 없어 자동으로 빠진다. 상하 여백은 표의 thead/tfoot로 준다 —
      크롬이 이 둘을 모든 인쇄 페이지에 반복해 그리므로 쪽마다 같은 여백이 확보된다.
      (한 프로젝트가 두 쪽으로 넘쳐도 둘째 쪽 위 여백이 유지된다) */
   .page{box-shadow:none; margin:0; width:auto; min-height:0; padding:0 15mm;}
@@ -160,11 +160,11 @@ b,strong{font-weight:400;}
 
 <script src="i18n.js"></script>
 <script src="portfolio-data-fs.js"></script>
-<!-- 프론트엔드 변형 전용: 공용 i18n.js 를 수정하지 않고 문구만 덮는다 (반드시 i18n.js 뒤) -->
+<!-- 웹 풀스택 편성 전용: 공용 i18n.js를 수정하지 않고 문구만 덮는다 (반드시 i18n.js 뒤) -->
 <script src="i18n-fs.js"></script>
 <script>
 (function(){
-  /* FE 사전 우선 조회. 없는 키는 I18N_FE 내부에서 공용 i18n.js 로 폴백된다. */
+  /* FE 사전 우선 조회. 없는 키는 I18N_FE 내부에서 공용 i18n.js로 폴백된다. */
   var t=function(k){ return window.I18N_FE ? window.I18N_FE.t(k) : window.I18N.t(k); },
       tr=window.I18N.tr;
   /* 연락처 — 공개 가능(이미 제출 이력). 인쇄용 포폴이므로 포트폴리오 URL 포함. */
@@ -176,7 +176,7 @@ b,strong{font-weight:400;}
     phone:'010-8011-8429',
     email:'sododuk63@gmail.com',           /* 확인 필요 */
     github:'github.com/sododuk32',
-    /* 프론트 편성 포폴 주소. 공통 index.html 을 주면 이력서와 내용이 어긋난다. */
+    /* 프론트 편성 포폴 주소. 공통 index.html을 주면 이력서와 내용이 어긋난다. */
     site:'sododuk32.github.io/ppo_kdy_/index-fs.html',
     edu:t('p_edu'),
     activities:[]                          /* 외부활동 — 인쇄용 내용 받으면 채움 */
@@ -197,7 +197,7 @@ b,strong{font-weight:400;}
       PROFILE.site ? t('p_web') + '  ' + PROFILE.site : ''
     ].filter(Boolean).join('   ·   ');
     return '<div class="page cover">'+
-      '<div class="eyebrow">FRONTEND PORTFOLIO</div>'+
+      '<div class="eyebrow">'+esc(t('p_cover_eyebrow'))+'</div>'+
       '<h1>'+esc(PROFILE.name)+'</h1>'+
       '<p class="role">'+esc(PROFILE.role)+'</p>'+
       (PROFILE.intro?'<p class="intro">'+esc(PROFILE.intro)+'</p>':'')+
@@ -245,7 +245,7 @@ b,strong{font-weight:400;}
     return '<div class="page">'+ intro() + careerBlock() + skillsBlock() + activitiesBlock() +'</div>';
   }
 
-  /* ---- 인쇄용 다이어그램: %좌표 그대로, viewBox 0-100 + non-scaling-stroke 로 스케일 안정 ---- */
+  /* ---- 인쇄용 다이어그램: %좌표 그대로, viewBox 0-100 + non-scaling-stroke로 스케일 안정 ---- */
   function diagPrintHTML(fig){
     if(!fig || !fig.nodes || !fig.nodes.length) return '';
     var zones = (fig.zones||[]).map(function(z){
@@ -362,7 +362,7 @@ b,strong{font-weight:400;}
   (window.PROJECTS||[]).forEach(function(p,i){ html += project(p,i); });
   var sp = sideProjectsBlock();
   if(sp) html += '<div class="page">'+sp+'</div>';
-  /* 상하 여백을 담당하는 thead/tfoot 로 본문을 감싼다 (인쇄 시 쪽마다 반복). */
+  /* 상하 여백을 담당하는 thead/tfoot로 본문을 감싼다 (인쇄 시 쪽마다 반복). */
   document.getElementById('doc').innerHTML =
     '<table class="sheet">'+
       '<thead><tr><td><div class="run-top"></div></td></tr></thead>'+
