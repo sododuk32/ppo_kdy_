@@ -2,8 +2,9 @@
 
 소프트웨어 엔지니어 포트폴리오 정적 사이트. GitHub Pages로 배포됩니다.
 
-- 진입점: `index.html`
-- 콘텐츠/렌더: `portfolio-data.js` (데이터) · `portfolio-app.js` (렌더러)
+- 진입점: `index.html` (웹 풀스택 편성, `index-fs.html`과 같은 내용) · 인쇄본 `print.html`
+- 콘텐츠/렌더: `portfolio-data-fs.js` (데이터) · `i18n-fs.js` (문구) · `portfolio-app.js` (렌더러)
+- 프론트엔드 편성(index-fe·기존 portfolio-data.js)은 2026-12-21 삭제
 - 이력서: `resume.html`
 - 검색 노출 차단: `robots.txt` + `<meta robots noindex>`
 
