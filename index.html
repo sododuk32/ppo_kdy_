@@ -110,7 +110,20 @@ figcaption{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-
   .figs{grid-template-columns:1fr} .co-h .role{margin-left:0;width:100%}
   .hero h1{font-size:26px}
 }
-@media print{nav.side{display:none}.wrap{grid-template-columns:1fr}.fig{break-inside:avoid}}
+@media screen{.pr-only{display:none}}
+@media print{
+  .wrap{display:flex;flex-direction:column;gap:0;padding:0}
+  main{display:contents} .hero{order:1} nav.side{order:2} #body{order:3}
+  nav.side{position:static;height:auto;overflow:visible;padding:22px 0 0}
+  nav.side .me,nav.side .me-r{display:none}
+  nav.side::before{content:"목차";display:block;font-size:20px;font-weight:800;margin-bottom:4px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .links{flex-direction:row;gap:18px;margin-top:14px}
+  nav.side li a{border-left:none;padding-left:0}
+  nav.side li a.on{color:var(--soft)}
+  #toc{columns:2;column-gap:32px} .toc-co{break-after:avoid} #toc ul{break-inside:avoid}
+  main{padding-top:0} .co{break-before:page;margin-top:0}
+  .fig{break-inside:avoid} .pj-h,.pj-key{break-after:avoid}
+}
 </style>
 </head>
 <body>
@@ -127,6 +140,7 @@ figcaption{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-
   <main>
     <header class="hero">
       <h1>경력 상세</h1>
+      <p class="pr-only">곽대양 · 웹 풀스택 · 프로덕트 엔지니어</p>
       <p>이력서 경력기술서의 각 항목을, 문장 대신 구조와 데이터로 풀었습니다.</p>
       <div class="note">이 페이지는 이력서의 상세 설명입니다. 무엇을 했는지는 이력서에, 어떤 구조로 어떻게 동작하는지는 여기에 있습니다. 항목 번호는 이력서 경력기술서 번호와 같습니다. 사내 고유 명칭은 일반 명칭으로 바꿨고, ERD는 핵심 칸만 남긴 개념도입니다.
         <div class="legend">
