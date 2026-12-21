@@ -109,6 +109,7 @@
     return `<div class="stk"><div class="stk-bar">${sp.parts.map(p=>`<div class="stk-p ${p.c||''}" style="flex:${p.v}"><b>${p.v}</b></div>`).join('')}</div><div class="stk-lg">${sp.parts.map(p=>`<span><i class="${p.c||''}"></i>${esc(p.l)}</span>`).join('')}<span class="tot">합계 ${tot}</span></div></div>`;
   }
 
+  const dl=rows=>`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
   const R={sys,erd,seq,bars,delta,kpi,flow,stack};
   window.PF_RENDER=function(){
     const D=window.PF;
@@ -118,10 +119,12 @@
     document.getElementById('body').innerHTML = D.sections.map(s=>`
       <section class="co" id="${s.id}">
         <header class="co-h"><h2>${esc(s.co)}</h2><span class="yr">${esc(s.yr)}</span><span class="role">${esc(s.role)}</span></header>
+        ${s.intro?`<div class="intro"><div class="ctx-t">일하는 방식</div>${dl(s.intro)}</div>`:''}
         ${s.items.map(it=>`
         <article class="pj" id="${it.id}">
           <div class="pj-h"><span class="no">${esc(it.no)}</span><h3>${esc(it.t)}</h3><span class="per">${esc(it.per||'')}</span></div>
           ${it.key?`<p class="pj-key">${esc(it.key)}</p>`:''}
+          ${it.ctx?`<div class="ctx"><div class="ctx-t">회사 안의 맥락</div>${dl(it.ctx)}</div>`:''}
           <div class="figs">${it.figs.map(f=>`
             <figure class="fig ${f.wide||['sys','erd','seq'].includes(f.k)?'wide':''}">
               <figcaption><span class="ftag">${esc({sys:'시스템맵',erd:'ERD',seq:'시퀀스',bars:'차트',delta:'전후',kpi:'수치',flow:'흐름',stack:'차트'}[f.k])}</span>${esc(f.title)}</figcaption>
