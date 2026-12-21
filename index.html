@@ -215,6 +215,14 @@ svg.flow{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer
 .pcard .pname{font-size:25px; font-weight:800; letter-spacing:-.01em;}
 .pcard .pyear{font-family:var(--font-mono); font-size:16px; color:var(--ink-faint); white-space:nowrap;}
 .pcard .ptag{font-size:20px; font-weight:700; letter-spacing:-.012em; color:var(--ink); line-height:1.45; margin:4px 0 10px;}
+.pco-head{display:flex; align-items:baseline; gap:12px; margin:34px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line);}
+.pco-head:first-child{margin-top:0;}
+.pco-head .co{font-size:22px; font-weight:800; letter-spacing:-.01em;}
+.pco-head .yr{font-family:var(--font-mono); font-size:15px; color:var(--ink-faint);}
+.pcard .pexp{display:grid; grid-template-columns:auto 1fr; gap:8px 16px; margin:6px 0 18px; font-size:16.5px; line-height:1.65;}
+.pcard .pexp dt{font-weight:700; color:var(--accent); white-space:nowrap;}
+.pcard .pexp dd{margin:0; color:var(--ink-soft);}
+@media (max-width:640px){ .pcard .pexp{grid-template-columns:1fr; gap:2px 0;} .pcard .pexp dd{margin-bottom:8px;} }
 .pcard .psum{font-size:18px; color:var(--ink-soft); margin-bottom:16px;}
 .pcard .kind-tag{font-family:var(--font-mono); font-size:14px; font-weight:600; padding:3px 10px; border-radius:99px; margin-left:8px; vertical-align:middle;}
 .kind-solve{background:var(--accent-soft); color:var(--accent);}
@@ -536,7 +544,6 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
   <div class="topbar-in">
     <div class="brand">곽대양</div>
     <nav class="nav" id="nav">
-      <a data-go="chips" data-i18n="nav_chips">키워드</a>
       <a data-go="skills" data-i18n="nav_skills">역량</a>
       <a data-go="projects" data-i18n="nav_projects">프로젝트</a>
       <a data-go="side" data-i18n="nav_side">개인 프로젝트</a>
@@ -565,25 +572,15 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
     </div>
   </header>
 
-  <!-- ===== 1. KEYWORD CHIPS ===== -->
-  <section id="chips">
-    <div class="sec-head"><span class="num">1</span><h2 data-i18n="sec1_h">키워드 칩</h2><span class="en" data-i18n="sec1_en">/* click → 해당 프로젝트 상세 */</span></div>
-    <div class="chipbar glass" id="chipbar"></div>
-    <div class="chip-legend">
-      <span><span class="lg-d"></span> <span data-i18n="legend_tech">기술 스택</span></span>
-      <span><span class="lg-d s"></span> <span data-i18n="legend_struct">구조 · 설계 키워드</span></span>
-    </div>
-  </section>
-
   <!-- ===== 2. SKILLS ===== -->
   <section id="skills">
-    <div class="sec-head"><span class="num">2</span><h2 data-i18n="sec2_h">보유 역량</h2></div>
+    <div class="sec-head"><span class="num">1</span><h2 data-i18n="sec2_h">보유 역량</h2></div>
     <div class="skills-grid" id="skillsGrid"></div>
   </section>
 
   <!-- ===== 3. PROJECTS ===== -->
   <section id="projects">
-    <div class="sec-head"><span class="num">3</span><h2 data-i18n="sec3_h">프로젝트</h2><span class="en" data-i18n="sec3_en">/* 주요 프로젝트 · 카드 클릭 → 상세 페이지 */</span></div>
+    <div class="sec-head"><span class="num">2</span><h2 data-i18n="sec3_h">프로젝트</h2><span class="en" data-i18n="sec3_en">/* 최근 경력 순 · 카드 클릭 → 세부 항목 */</span></div>
     <div id="projflow">
       <div class="proj-col" id="projCol"></div>
     </div>
@@ -591,13 +588,13 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 
   <!-- ===== 4. SIDE PROJECTS ===== -->
   <section id="side">
-    <div class="sec-head"><span class="num">4</span><h2 data-i18n="sec4_h">개인 프로젝트</h2><span class="en" data-i18n="sec4_en">/* 사이드 프로젝트 · 실험 */</span></div>
+    <div class="sec-head"><span class="num">3</span><h2 data-i18n="sec4_h">개인 프로젝트</h2><span class="en" data-i18n="sec4_en">/* 사이드 프로젝트 · 실험 */</span></div>
     <div class="side-col" id="sideCol"></div>
   </section>
 
   <!-- ===== 5. CAREER ===== -->
   <section id="career">
-    <div class="sec-head"><span class="num">5</span><h2 data-i18n="sec5_h">경력</h2><span class="en" data-i18n-fe="sec5_en">/* 풀스택 · 조사 → 설계 → 개발 → 운영 전환 */</span></div>
+    <div class="sec-head"><span class="num">4</span><h2 data-i18n="sec5_h">경력</h2><span class="en" data-i18n-fe="sec5_en">/* 풀스택 · 조사 → 설계 → 개발 → 운영 전환 */</span></div>
     <div class="tl" id="timeline"></div>
   </section>
 

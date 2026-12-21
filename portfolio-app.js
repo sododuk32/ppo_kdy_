@@ -142,14 +142,21 @@
   // ---------- render: projects ----------
   function renderProjects(){
     const col = $('#projCol'); if(!col) return;
+    const coYr = {}; (window.CAREER||[]).forEach(c=>{ coYr[c.co]=c.yr; });
+    let lastCo = null;
     col.innerHTML = window.PROJECTS.map(p=>{
+      let head = '';
+      if(p.co && p.co!==lastCo){ lastCo=p.co; head=`<div class="pco-head"><span class="co">${tr(p.co)}</span><span class="yr">${coYr[p.co]||''}</span></div>`; }
+      const a = p.about||{};
+      const expRows = [['무엇',a.what],['문제',a.problem],['역할',a.role],['결과',a.outcome],['시스템 흐름',p.overview]]
+        .filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${tr(v)}</dd>`).join('');
       const stk = p.stack.map(s=>`<span class="stk">${tr(s)}</span>`).join('');
       const subTitles = (p.work||[]).map(w=>(w&&typeof w==='object')?w.title:w);
       const subs = subTitles.map(x=>`<li>${tr(x)}<span class="ar">›</span></li>`).join('');
-      return `<div class="pcard glass reveal" data-id="${p.id}">
+      return head + `<div class="pcard glass reveal" data-id="${p.id}">
         <div class="ptop"><div><span class="pname">${tr(p.name)}</span></div><span class="pyear">${p.year}</span></div>
         ${(p.about&&p.about.tagline)?`<div class="ptag">${tr(p.about.tagline)}</div>`:''}
-        <div class="psum">${tr(p.summary)}</div>
+        ${expRows?`<dl class="pexp">${expRows}</dl>`:`<div class="psum">${tr(p.summary)}</div>`}
         <div class="lbl">${t('stack_lbl')}</div><div class="stack">${stk}</div>
         ${(p.nodes&&p.nodes.length)?`<div class="lbl">${t('arch_lbl')}</div>
         <div class="diag-scroll"><div class="diag-box" data-id="${p.id}">${diagramHTML(p)}</div></div>`:''}
