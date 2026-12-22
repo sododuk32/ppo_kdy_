@@ -127,7 +127,7 @@
           ${it.ctx?`<div class="ctx"><div class="ctx-t">회사 안의 맥락</div>${dl(it.ctx)}</div>`:''}
           <div class="figs">${it.figs.map(f=>`
             <figure class="fig ${f.wide||['sys','erd','seq'].includes(f.k)?'wide':''}">
-              <figcaption><span class="ftag">${esc({sys:'시스템맵',erd:'ERD',seq:'시퀀스',bars:'차트',delta:'전후',kpi:'수치',flow:'흐름',stack:'차트'}[f.k])}</span>${esc(f.title)}</figcaption>
+              <figcaption>${esc(f.title)}</figcaption>
               <div class="fig-b">${R[f.k](f)}</div>
               ${f.cap?`<p class="fig-c">${esc(f.cap)}</p>`:''}
             </figure>`).join('')}</div>
