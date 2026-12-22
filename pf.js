@@ -135,7 +135,7 @@
           ${it.key?`<p class="pj-key">${esc(it.key)}</p>`:''}
           ${it.ctx?`<div class="ctx"><div class="ctx-t">회사 안의 맥락</div>${dl(it.ctx)}</div>`:''}
           ${figs(it.figs)}
-          ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch"><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p>${c.figs.length?figs(c.figs):''}</section>`).join('')}</div>`:''}
+          ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch${c.h?'':' cont'}">${c.h?`<h4>${esc(c.h)}</h4>`:''}<p>${esc(c.p)}</p>${c.figs.length?figs(c.figs):''}</section>`).join('')}</div>`:''}
         </article>`).join('')}
       </section>`).join('');
   };
