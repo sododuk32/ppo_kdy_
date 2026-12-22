@@ -37,12 +37,12 @@
   function sys(sp){
     const R={}; let body='';
     (sp.groups||[]).forEach(g=>{ body+=`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="14" class="grp ${g.t||''}"/><text x="${g.x+12}" y="${g.y+18}" class="grpl">${esc(g.l)}</text>`; });
-    sp.nodes.forEach(n=>{ R[n.id]={x:n.x,y:n.y,w:n.w||140,h:n.h||52}; });
+    sp.nodes.forEach(n=>{ const h0=n.h||52, h=Math.max(h0, lines(n.l).length>1?62:44); R[n.id]={x:n.x,y:n.y-(h-h0)/2,w:n.w||140,h}; });
     (sp.edges||[]).forEach(e=>{ body+=edgeSvg(R[e[0]],R[e[1]],e[2],e[3]); });
     sp.nodes.forEach(n=>{ const r=R[n.id]; const t=n.t||'core';
       body+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${t==='db'?4:10}" class="nd ${t}"/>`;
-      if(t==='db') body+=`<path d="M${r.x} ${r.y+8} Q${r.x+r.w/2} ${r.y+18} ${r.x+r.w} ${r.y+8}" class="dbcap"/>`;
-      body+=textBlock(r.x+r.w/2,r.y+r.h/2+(t==='db'?3:0),n.l,'ndt'); });
+      body+=`<text x="${r.x+r.w/2}" y="${r.y+13}" class="ndr" text-anchor="middle" dominant-baseline="central">${esc(n.r)}</text>`;
+      body+=textBlock(r.x+r.w/2,r.y+r.h/2+7,n.l,'ndt'); });
     return fit([...Object.values(R),...(sp.groups||[])],body);
   }
 

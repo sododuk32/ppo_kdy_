@@ -34,9 +34,6 @@ nav.side li a.on{color:var(--accent);border-left-color:var(--accent)}
 main{padding:40px 0 100px;min-width:0}
 .hero h1{font-size:34px;line-height:1.25;margin:0 0 10px;letter-spacing:-.02em}
 .hero p{margin:0;color:var(--soft)}
-.note{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14px;color:var(--soft)}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:12.5px;color:var(--mute)}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid}
 .co{margin-top:64px}
 .co-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .co-h h2{margin:0;font-size:26px;letter-spacing:-.02em}
@@ -76,7 +73,7 @@ figcaption{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-
 .nd.core{fill:var(--accent-w);stroke:var(--accent)} .nd.ext{fill:var(--card);stroke:var(--mute)}
 .nd.ai{fill:var(--ai-w);stroke:var(--ai)} .nd.guard{fill:var(--warn-w);stroke:var(--warn)}
 .nd.db{fill:var(--good-w);stroke:var(--good)} .nd.old{fill:var(--old-w);stroke:var(--old);stroke-dasharray:4 3}
-.dbcap{fill:none;stroke:var(--good);stroke-width:1.2}
+.ndr{font-size:10.5px;fill:var(--soft)}
 .ndt{font-size:12.5px;fill:var(--ink);font-weight:600}
 .grp{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:6 4}
 .grp.new{stroke:var(--accent);opacity:.55} .grpl{font-size:11.5px;fill:var(--mute);font-weight:700}
@@ -165,16 +162,7 @@ figcaption{font-weight:700;font-size:14px;margin-bottom:10px;display:flex;align-
     <header class="hero">
       <h1>경력 상세</h1>
       <p class="pr-only">곽대양 · 웹 풀스택 · 프로덕트 엔지니어</p>
-      <p>이력서 경력기술서의 각 항목을, 문장 대신 구조와 데이터로 풀었습니다.</p>
-      <div class="note">이 페이지는 이력서의 상세 설명입니다. 무엇을 했는지는 이력서에, 어떤 구조로 어떻게 동작하는지는 여기에 있습니다. 항목 번호는 이력서 경력기술서 번호와 같습니다. 사내 고유 명칭은 일반 명칭으로 바꿨고, ERD는 핵심 칸만 남긴 개념도입니다.
-        <div class="legend">
-          <span><i style="background:var(--accent-w);border-color:var(--accent)"></i>개발한 구성요소</span>
-          <span><i style="background:var(--ai-w);border-color:var(--ai)"></i>LLM 호출 · 백그라운드 작업</span>
-          <span><i style="background:var(--warn-w);border-color:var(--warn)"></i>판정 · 경계</span>
-          <span><i style="background:var(--good-w);border-color:var(--good)"></i>저장소</span>
-          <span><i style="background:var(--old-w);border-color:var(--old);border-style:dashed"></i>기존 · 이전 대상</span>
-        </div>
-      </div>
+      <p>이력서 경력기술서의 각 항목을 구조와 과정, 결과로 풀어 설명합니다.</p>
     </header>
     <div id="body"></div>
   </main>
