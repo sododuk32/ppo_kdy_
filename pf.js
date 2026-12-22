@@ -110,7 +110,16 @@
   }
 
   const dl=rows=>`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
-  const R={sys,erd,seq,bars,delta,kpi,flow,stack};
+  function table(sp){
+    return `<table class="tb"><thead><tr>${sp.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sp.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  const R={sys,erd,seq,bars,delta,kpi,flow,stack,table};
+  const figs=list=>`<div class="figs">${list.map(f=>`
+            <figure class="fig ${f.wide||['sys','erd','seq'].includes(f.k)?'wide':''}">
+              <figcaption>${esc(f.title)}</figcaption>
+              <div class="fig-b">${R[f.k](f)}</div>
+              ${f.cap?`<p class="fig-c">${esc(f.cap)}</p>`:''}
+            </figure>`).join('')}</div>`;
   window.PF_RENDER=function(){
     const D=window.PF;
     // 목차
@@ -125,12 +134,8 @@
           <div class="pj-h"><span class="no">${esc(it.no)}</span><h3>${esc(it.t)}</h3><span class="per">${esc(it.per||'')}</span></div>
           ${it.key?`<p class="pj-key">${esc(it.key)}</p>`:''}
           ${it.ctx?`<div class="ctx"><div class="ctx-t">회사 안의 맥락</div>${dl(it.ctx)}</div>`:''}
-          <div class="figs">${it.figs.map(f=>`
-            <figure class="fig ${f.wide||['sys','erd','seq'].includes(f.k)?'wide':''}">
-              <figcaption>${esc(f.title)}</figcaption>
-              <div class="fig-b">${R[f.k](f)}</div>
-              ${f.cap?`<p class="fig-c">${esc(f.cap)}</p>`:''}
-            </figure>`).join('')}</div>
+          ${figs(it.figs)}
+          ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch"><h4>${esc(c.h)}</h4><p>${esc(c.p)}</p>${c.figs.length?figs(c.figs):''}</section>`).join('')}</div>`:''}
         </article>`).join('')}
       </section>`).join('');
   };
