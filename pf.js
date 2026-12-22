@@ -109,7 +109,7 @@
     return `<div class="stk"><div class="stk-bar">${sp.parts.map(p=>`<div class="stk-p ${p.c||''}" style="flex:${p.v}"><b>${p.v}</b></div>`).join('')}</div><div class="stk-lg">${sp.parts.map(p=>`<span><i class="${p.c||''}"></i>${esc(p.l)}</span>`).join('')}<span class="tot">합계 ${tot}</span></div></div>`;
   }
 
-  const dl=rows=>`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+  const dl=rows=>`<dl>${rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${Array.isArray(r[1])?`<ul>${r[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(r[1])}</dd>`).join('')}</dl>`;
   function table(sp){
     return `<table class="tb"><thead><tr>${sp.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sp.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
@@ -133,7 +133,7 @@
         <article class="pj" id="${it.id}">
           <div class="pj-h"><span class="no">${esc(it.no)}</span><h3>${esc(it.t)}</h3><span class="per">${esc(it.per||'')}</span></div>
           ${it.key?`<p class="pj-key">${esc(it.key)}</p>`:''}
-          ${it.ctx?`<div class="ctx"><div class="ctx-t">회사 안의 맥락</div>${dl(it.ctx)}</div>`:''}
+          ${it.ctx?`<div class="ctx">${it.ctx[0][0]==='프로젝트 배경'?'':'<div class="ctx-t">프로젝트 배경</div>'}${dl(it.ctx)}</div>`:''}
           ${figs(it.figs)}
           ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch${c.h?'':' cont'}">${c.h?`<h4>${esc(c.h)}</h4>`:''}<p>${esc(c.p)}</p>${c.figs.length?figs(c.figs):''}</section>`).join('')}</div>`:''}
         </article>`).join('')}
