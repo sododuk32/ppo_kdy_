@@ -1,14 +1,14 @@
 // 큰 아키텍처 맵 — 항목별로 직접 배치한 SVG
 (function(){
   const T=(x,y,s,c,a)=>`<text x="${x}" y="${y}" class="${c||'at'}"${a?` text-anchor="${a}"`:''}>${s}</text>`;
-  const zone=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" class="az ${c}"/>`;
-  const badge=(x,y,s,c,title,sub)=>`<rect x="${x}" y="${y}" width="50" height="22" rx="11" class="ab ${c}"/>${T(x+25,y+15.5,s,'abt','middle')}${T(x+60,y+16.5,title,'ath')}${sub?T(x,y+40,sub,'as'):''}`;
-  const box=(x,y,w,h,a,b,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" class="ax ${c||''}"/>${T(x+w/2,y+h/2-3,a,'abh','middle')}${T(x+w/2,y+h/2+16,b,'as','middle')}`;
+  const zone=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="az ${c}"/>`;
+  const badge=(x,y,s,c,title,sub)=>`${T(x,y+16.5,s+' '+title,'ath '+c)}${sub?T(x,y+40,sub,'as'):''}`;
+  const box=(x,y,w,h,a,b,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="ax ${c||''}"/>${T(x+w/2,y+h/2-3,a,'abh','middle')}${T(x+w/2,y+h/2+16,b,'as','middle')}`;
   const line=(d,c,o)=>`<path d="${d}" class="al ${c}" marker-end="url(#am-${c.split(' ')[0]})"${o&&o.bi?` marker-start="url(#am-${c.split(' ')[0]})"`:''}/>`;
   const num=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="10" class="ab ${c}"/>${T(x,y+4.3,n,'abt','middle')}`;
   const lab=(x,y,s,a)=>T(x,y,s,'ae',a);
   function table(x,y,w,name,cols,rows,cap){
-    const rh=24,h=30+rh*(rows.length+1), cw=cols.map(c=>c[1]*w); let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" class="att"/>${T(x+10,y+20,name,'atn')}`;
+    const rh=24,h=30+rh*(rows.length+1), cw=cols.map(c=>c[1]*w); let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" class="att"/>${T(x+10,y+20,name,'atn')}`;
     [cols.map(c=>c[0]),...rows].forEach((r,i)=>{ const yy=y+30+rh*i; s+=`<path d="M${x} ${yy} h${w}" class="atl"/>`; let cx=x; r.forEach((v,j)=>{ const m=/^(\w+)!(\w+)$/.exec(v); s+=T(cx+9,yy+16.5,m?m[2]:v,i?(m?'atc '+m[1]:'atc'):'atk'); cx+=cw[j]; }); });
     return s+(cap?T(x+2,y+h+17,cap,'as'):'');
   }
@@ -22,11 +22,10 @@
     ${T(206,558,'MySQL','ath')}${T(270,558,'표 안의 값은 예시','as')}
     ${T(976,108,'외부 PG사','ath')}
 
-    <rect x="10" y="120" width="150" height="150" rx="10" class="ax"/><path d="M10 144 h150" class="atl"/>
-    <circle cx="24" cy="132" r="3.5" class="ad"/><circle cx="36" cy="132" r="3.5" class="ad"/><circle cx="48" cy="132" r="3.5" class="ad"/>
+    <rect x="10" y="120" width="150" height="150" rx="3" class="ax"/>
     ${T(85,166,'회원 브라우저','as','middle')}${T(85,192,'81,000원','abig','middle')}${T(85,211,'할인 적용 금액','as','middle')}
-    <rect x="35" y="226" width="100" height="28" rx="7" class="ab s1"/>${T(85,244.5,'결제하기','abt','middle')}
-    <rect x="10" y="478" width="150" height="96" rx="10" class="ax"/>${T(85,501,'결제 결과 화면','abh','middle')}${T(85,522,'완료 · 실패','as','middle')}${T(85,540,'확인 중이면','as','middle')}${T(85,558,'재결제 차단 안내','as','middle')}
+    <rect x="35" y="226" width="100" height="28" rx="3" class="ab s1"/>${T(85,244.5,'결제하기','abt','middle')}
+    <rect x="10" y="478" width="150" height="96" rx="3" class="ax"/>${T(85,501,'결제 결과 화면','abh','middle')}${T(85,522,'완료 · 실패','as','middle')}${T(85,540,'확인 중이면','as','middle')}${T(85,558,'재결제 차단 안내','as','middle')}
 
     ${box(212,165,150,64,'결제 API','서버에서 금액 재계산','b1')}
     ${box(392,165,122,64,'할인 포트','할인 정책 4종','b1')}
@@ -35,7 +34,7 @@
     ${box(975,122,160,46,'결제창','카드 인증','')}
     ${box(975,176,160,46,'승인 API','승인 · 거절 · 무응답','')}
     ${box(975,712,160,56,'조회 · 취소 API','실제 승인 여부 확인','')}
-    <rect x="975" y="318" width="160" height="150" rx="9" class="acall"/>
+    <rect x="975" y="318" width="160" height="150" rx="3" class="acall"/>
     ${T(1055,342,'응답이 불확실하면','abh','middle')}${T(1055,366,'실패로 단정하지 않고','as','middle')}${T(1055,385,'NEEDS_CHECK로 저장','atc warn','middle')}${T(1055,412,'시간 초과 · 응답 없음','as','middle')}${T(1055,430,'결과 불일치 · 저장 실패','as','middle')}${T(1055,448,'서버 재시작','as','middle')}
 
     ${table(205,344,160,'payment_request_key',[['요청 키',.5],['결제',.5]],[['a1f3…','P-1024'],['7c2e…','P-1025']],'회원 + 요청 키가 기본 키')}
@@ -43,7 +42,7 @@
     ${table(610,344,140,'payment_discount',[['종류',.5],['할인',.5]],[['프로모션','-10,000'],['쿠폰','-9,000']],'결제 시작 시점의 할인')}
     ${table(776,344,136,'coupon',[['쿠폰',.38],['상태',.62]],[['C-301','ok!USED'],['C-302','AVAILABLE']],'실패하면 사용 전으로')}
     <path d="M590 406 H610" class="al s1 plain"/>
-    <rect x="385" y="498" width="365" height="56" rx="9" class="atx"/>${T(567,521,'결제 확정 트랜잭션','abh','middle')}${T(567,541,'PAID 저장 + 수강 신청 생성을 함께 커밋','as','middle')}
+    <rect x="385" y="498" width="365" height="56" rx="3" class="atx"/>${T(567,521,'결제 확정 트랜잭션','abh','middle')}${T(567,541,'PAID 저장 + 수강 신청 생성을 함께 커밋','as','middle')}
 
     ${box(210,672,170,64,'만료 스케줄러','60초마다 · 10분 지난 대기 건','b3')}
     ${box(410,672,220,64,'재조회 · 망취소 작업','30초마다 · 2분 넘게 멈춘 승인 건','b3')}

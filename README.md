@@ -13,3 +13,7 @@
 ## 배포
 `main` 푸시 시 `.github/workflows/pages.yml` 이 자동 배포합니다.
 Settings → Pages → Source = **GitHub Actions** 로 1회 설정 필요.
+
+- `style.css` — 전체 스타일. 상자·뱃지 없이 크기와 여백으로 나누고, 색은 핵심 판단에만 쓴다
+- `pf-arch.js` — 큰 아키텍처 맵(직접 배치)
+- `fonts/` — Pretendard(OFL, `fonts/OFL.txt`)

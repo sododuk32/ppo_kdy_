@@ -24,7 +24,7 @@
     const head=style&&style.includes('none')?'':' marker-end="url(#ah)"';
     let s=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="edge${dash}"${head}${both}/>`;
     if(label){ const mx=(x1+x2)/2, my=(y1+y2)/2; const w=label.length*7+12;
-      s+=`<rect x="${mx-w/2}" y="${my-10}" width="${w}" height="20" rx="6" class="elbl-bg"/><text x="${mx}" y="${my}" class="elbl" text-anchor="middle" dominant-baseline="central">${esc(label)}</text>`; }
+      s+=`<rect x="${mx-w/2}" y="${my-10}" width="${w}" height="20" rx="0" class="elbl-bg"/><text x="${mx}" y="${my}" class="elbl" text-anchor="middle" dominant-baseline="central">${esc(label)}</text>`; }
     return s;
   }
 
@@ -36,11 +36,11 @@
   // ---- 시스템맵 ----
   function sys(sp){
     const R={}; let body='';
-    (sp.groups||[]).forEach(g=>{ body+=`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="14" class="grp ${g.t||''}"/><text x="${g.x+12}" y="${g.y+18}" class="grpl">${esc(g.l)}</text>`; });
+    (sp.groups||[]).forEach(g=>{ body+=`<rect x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="3" class="grp ${g.t||''}"/><text x="${g.x+12}" y="${g.y+18}" class="grpl">${esc(g.l)}</text>`; });
     sp.nodes.forEach(n=>{ const h0=n.h||52, h=Math.max(h0, lines(n.l).length>1?62:44); R[n.id]={x:n.x,y:n.y-(h-h0)/2,w:n.w||140,h}; });
     (sp.edges||[]).forEach(e=>{ body+=edgeSvg(R[e[0]],R[e[1]],e[2],e[3]); });
     sp.nodes.forEach(n=>{ const r=R[n.id]; const t=n.t||'core';
-      body+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${t==='db'?4:10}" class="nd ${t}"/>`;
+      body+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" class="nd ${t}"/>`;
       body+=`<text x="${r.x+r.w/2}" y="${r.y+13}" class="ndr" text-anchor="middle" dominant-baseline="central">${esc(n.r)}</text>`;
       body+=textBlock(r.x+r.w/2,r.y+r.h/2+7,n.l,'ndt'); });
     return fit([...Object.values(R),...(sp.groups||[])],body);
@@ -52,7 +52,7 @@
     sp.ents.forEach(e=>{ const h=30+e.f.length*20+8; R[e.id]={x:e.x,y:e.y,w:e.w||170,h}; });
     (sp.rels||[]).forEach(r=>{ body+=edgeSvg(R[r[0]],R[r[1]],r[2],'none'+(r[3]?' '+r[3]:'')); });
     sp.ents.forEach(e=>{ const r=R[e.id];
-      body+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="8" class="ent ${e.t||''}"/>`;
+      body+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="3" class="ent ${e.t||''}"/>`;
       body+=`<path d="M${r.x} ${r.y+30} H${r.x+r.w}" class="entsep"/>`;
       body+=`<text x="${r.x+12}" y="${r.y+19}" class="enth">${esc(e.n)}</text>`;
       e.f.forEach((f,i)=>{ const key=/^(PK|FK) /.exec(f); const nm=key?f.slice(3):f;
@@ -75,32 +75,33 @@
       y+=40;
     });
     const H=y+10;
-    sp.actors.forEach((a,i)=>{ body+=`<line x1="${X[i]}" y1="44" x2="${X[i]}" y2="${H-6}" class="life"/><rect x="${X[i]-66}" y="8" width="132" height="36" rx="9" class="nd ${sp.types&&sp.types[i]||'core'}"/>`+textBlock(X[i],26,a,'ndt',14); });
+    sp.actors.forEach((a,i)=>{ body+=`<line x1="${X[i]}" y1="44" x2="${X[i]}" y2="${H-6}" class="life"/><rect x="${X[i]-66}" y="8" width="132" height="36" rx="3" class="nd ${sp.types&&sp.types[i]||'core'}"/>`+textBlock(X[i],26,a,'ndt',14); });
     return `<svg viewBox="0 0 ${W} ${H}" class="fig-svg" role="img" style="max-width:${Math.round(W*1.05)}px">${defs}${body}${rows.join('')}</svg>`;
   }
 
-  // ---- 막대 ----
+  // ---- 막대 ---- (0부터 시작, 값은 막대 끝에)
+  const bar=(l,pct,v,on)=>`<div class="br"><span>${esc(l)}</span><div class="brt"><div class="brf${on?' on':''}" style="width:${pct*.72}%"></div><span class="brv">${esc(v)}</span></div></div>`;
   function bars(sp){
-    const max=sp.max||Math.max(...sp.rows.map(r=>r.v)), unit=sp.unit||'';
-    const rows=sp.rows.map(r=>{ const pct=Math.max(1.5,r.v/max*100);
-      return `<div class="br"><div class="brl">${esc(r.l)}</div><div class="brt"><div class="brf ${r.c||''}" style="width:${pct}%"></div>${(sp.marks||[]).map(m=>`<div class="brm" style="left:${m.v/max*100}%"></div>`).join('')}</div><div class="brv">${esc(r.s||(r.v.toLocaleString()+unit))}</div></div>`; }).join('');
-    const lg=sp.marks?`<div class="brlg">${sp.marks.map(m=>`<span><i></i>${esc(m.l)}</span>`).join('')}</div>`:'';
-    return `<div class="bars">${rows}</div>${lg}`;
+    const max=sp.max||Math.max(...sp.rows.map(r=>r.v));
+    return `<div class="bars long"><div>${sp.rows.map(r=>bar(r.l,r.v/max*100,r.s||(r.v.toLocaleString()+(sp.unit||'')),r.c==='good')).join('')}</div></div>`;
   }
 
   // ---- 전후 비교 ----
   function delta(sp){
-    return `<div class="deltas">${sp.items.map(d=>`<div class="dl"><div class="dl-l">${esc(d.l)}</div><div class="dl-v"><span class="b4">${esc(d.a)}</span><span class="arr">→</span><span class="af">${esc(d.b)}</span></div>${d.n?`<div class="dl-n">${esc(d.n)}</div>`:''}</div>`).join('')}</div>`;
+    const num=t=>/점대/.test(t)?NaN:parseFloat(String(t).replace(/[^0-9.]/g,' ').trim());
+    return `<div class="bars">${sp.items.map(d=>{ const a=num(d.a),b=num(d.b),m=/%/.test(d.b)?100:Math.max(a,b);
+      const body=isNaN(a)||isNaN(b)?`<div class="br"><span>개선 전</span><span class="brv">${esc(d.a)}</span></div><div class="br"><span>개선 후</span><div class="brt"><i class="on"></i><span class="brv">${esc(d.b)}</span></div></div>`:bar('개선 전',a/m*100,d.a)+bar('개선 후',b/m*100,d.b,1);
+      return `<div><div class="bg-l">${esc(d.l)}</div>${body}${d.n?`<div class="dl-n">${esc(d.n)}</div>`:''}</div>`; }).join('')}</div>`;
   }
 
   // ---- 수치 ----
   function kpi(sp){
-    return `<div class="kpis">${sp.items.map(k=>`<div class="kp"><div class="kv">${esc(k.v)}</div><div class="kl">${esc(k.l)}</div></div>`).join('')}</div>`;
+    return `<dl class="kpis">${sp.items.map(k=>`<div><dt>${esc(k.l)}</dt><dd>${esc(k.v)}</dd></div>`).join('')}</dl>`;
   }
 
-  // ---- 흐름 ----
+  // ---- 과정 ----
   function flow(sp){
-    return `<ol class="flow">${sp.steps.map((s,i)=>`<li class="${s.t||''}"><span class="fn">${i+1}</span><span class="ft">${esc(s.l)}</span>${s.n?`<span class="fx">${esc(s.n)}</span>`:''}</li>`).join('')}</ol>`;
+    return `<ol class="flow">${sp.steps.map(s=>`<li class="${s.t||''}"><span class="ft">${esc(s.l)}</span>${s.n?`<span class="fx">${esc(s.n)}</span>`:''}</li>`).join('')}</ol>`;
   }
 
   // ---- 누적 막대 ----
@@ -117,28 +118,28 @@
     return `<div class="arch-w" tabindex="0">${window.PF_ARCH[sp.id]()}</div><div class="an">${sp.notes.map(n=>`<div><b class="${n.c}">${esc(n.n)}</b><p><strong>${esc(n.h)}</strong> ${esc(n.t)}</p></div>`).join('')}</div>`;
   }
   const R={sys,erd,seq,bars,delta,kpi,flow,stack,table,arch};
-  const figs=list=>`<div class="figs">${list.map(f=>`
+  const figs=(list,h)=>`<div class="figs">${list.map(f=>`
             <figure class="fig ${f.wide||['sys','erd','seq','arch'].includes(f.k)?'wide':''}">
-              <figcaption>${esc(f.title)}</figcaption>
+              ${f.title===h?'':`<figcaption>${esc(f.title)}</figcaption>`}
               <div class="fig-b">${R[f.k](f)}</div>
               ${f.cap?`<p class="fig-c">${esc(f.cap)}</p>`:''}
             </figure>`).join('')}</div>`;
   window.PF_RENDER=function(){
     const D=window.PF;
     // 목차
-    document.getElementById('toc').innerHTML = D.sections.map(s=>`<div class="toc-co"><a href="#${s.id}">${esc(s.co)}</a><span>${esc(s.yr)}</span></div><ul>${s.items.map(it=>`<li><a href="#${it.id}"><b>${esc(it.no)}</b> ${esc(it.t)}</a></li>`).join('')}</ul>`).join('');
+    document.getElementById('toc').innerHTML = D.sections.map(s=>`<div class="toc-co"><a href="#${s.id}">${esc(s.co)}</a><span>${esc(s.yr)}</span></div><ul>${s.items.map(it=>`<li><a href="#${it.id}">${esc(it.t)}</a></li>`).join('')}</ul>`).join('');
     // 본문
     document.getElementById('body').innerHTML = D.sections.map(s=>`
       <section class="co" id="${s.id}">
         <header class="co-h"><h2>${esc(s.co)}</h2><span class="yr">${esc(s.yr)}</span><span class="role">${esc(s.role)}</span></header>
-        ${s.intro?`<div class="intro"><div class="ctx-t">일하는 방식</div>${dl(s.intro)}</div>`:''}
+        ${s.intro?`<div class="intro">${dl(s.intro)}</div>`:''}
         ${s.items.map(it=>`
         <article class="pj" id="${it.id}">
-          <div class="pj-h"><span class="no">${esc(it.no)}</span><h3>${esc(it.t)}</h3><span class="per">${esc(it.per||'')}</span></div>
+          <div class="pj-h"><h3>${esc(it.t)}</h3><span class="per">${esc(it.per||'')}</span></div>
           ${it.key?`<p class="pj-key">${esc(it.key)}</p>`:''}
-          ${it.ctx?`<div class="ctx">${it.ctx[0][0]==='프로젝트 배경'?'':'<div class="ctx-t">프로젝트 배경</div>'}${dl(it.ctx)}</div>`:''}
+          ${it.ctx?`<div class="ctx">${dl(it.ctx)}</div>`:''}
           ${figs(it.figs)}
-          ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch${c.h?'':' cont'}">${c.h?`<h4>${esc(c.h)}</h4>`:''}<p>${esc(c.p)}</p>${c.figs.length?figs(c.figs):''}</section>`).join('')}</div>`:''}
+          ${it.story?`<div class="story">${it.story.map(c=>`<section class="ch${c.h?'':' cont'}">${c.h?`<h4>${esc(c.h)}</h4>`:''}<p>${esc(c.p)}</p>${c.figs.length?figs(c.figs,c.h):''}</section>`).join('')}</div>`:''}
         </article>`).join('')}
       </section>`).join('');
   };
