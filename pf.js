@@ -113,9 +113,12 @@
   function table(sp){
     return `<table class="tb"><thead><tr>${sp.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${sp.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
-  const R={sys,erd,seq,bars,delta,kpi,flow,stack,table};
+  function arch(sp){
+    return `<div class="arch-w" tabindex="0">${window.PF_ARCH[sp.id]()}</div><div class="an">${sp.notes.map(n=>`<div><b class="${n.c}">${esc(n.n)}</b><p><strong>${esc(n.h)}</strong> ${esc(n.t)}</p></div>`).join('')}</div>`;
+  }
+  const R={sys,erd,seq,bars,delta,kpi,flow,stack,table,arch};
   const figs=list=>`<div class="figs">${list.map(f=>`
-            <figure class="fig ${f.wide||['sys','erd','seq'].includes(f.k)?'wide':''}">
+            <figure class="fig ${f.wide||['sys','erd','seq','arch'].includes(f.k)?'wide':''}">
               <figcaption>${esc(f.title)}</figcaption>
               <div class="fig-b">${R[f.k](f)}</div>
               ${f.cap?`<p class="fig-c">${esc(f.cap)}</p>`:''}
